@@ -18,6 +18,10 @@
 import QtQuick 2.0
 
 Item {
+    id: root
+
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias platformShortName: label.text
     property bool isOnTop: false
 
@@ -37,23 +41,24 @@ Item {
         rotation: -70
         anchors.verticalCenter: parent.top
         anchors.horizontalCenter: main.right
-        anchors.horizontalCenterOffset: vpx(-27)
+        anchors.horizontalCenterOffset: root.isLowRes ? -11 : vpx(-27)
 
         Text {
             id: label
             width: 0
             text: ""
             color: "#eee"
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
             anchors {
                 left: parent.left
                 bottom: parent.bottom
-                leftMargin: vpx(8)
-                bottomMargin: vpx(4)
+                leftMargin: root.isLowRes ? 3 : vpx(8)
+                bottomMargin: root.isLowRes ? 2 : vpx(4)
             }
             font {
-                bold: true
+                bold: !root.isLowRes
                 capitalization: Font.AllUppercase
-                pixelSize: vpx(16)
+                pixelSize: root.isLowRes ? 8 : vpx(16)
                 family: globalFonts.condensed
             }
         }
@@ -61,27 +66,27 @@ Item {
         Rectangle {
             color: "#faa"
             width: parent.width
-            height: vpx(2)
+            height: root.isLowRes ? 1 : vpx(2)
             anchors.top: parent.bottom
             anchors.left: parent.left
-            antialiasing: true
+            antialiasing: !root.isLowRes
         }
     }
 
     Image {
         source: "../assets/logos/" + platformShortName + ".svg"
-        sourceSize.height: 100
+        sourceSize.height: root.isLowRes ? 32 : 100
         fillMode: Image.PreserveAspectFit
 
         asynchronous: true
         opacity: parent.isOnTop ? 1.0 : 0.3
 
         width: parent.width * 0.6
-        height: parent.height - vpx(12)
+        height: parent.height - (root.isLowRes ? 6 : vpx(12))
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: vpx(6)
+        anchors.bottomMargin: root.isLowRes ? 3 : vpx(6)
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: vpx(-32)
+        anchors.horizontalCenterOffset: root.isLowRes ? -13 : vpx(-32)
 
         Text {
             text: platformShortName
@@ -91,10 +96,12 @@ Item {
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             visible: parent.status != Image.Ready
-            font.bold: true
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+            font.bold: !root.isLowRes
             font.capitalization: Font.AllUppercase
-            font.pixelSize: vpx(36)
+            font.pixelSize: root.isLowRes ? 16 : vpx(36)
             font.family: globalFonts.condensed
         }
     }
 }
+
