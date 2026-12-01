@@ -21,6 +21,8 @@ import QtQuick 2.6
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias withTitle: itemTitle.text
     property alias withMultiplayer: itemMultiplayer.checked
     property alias withFavorite: itemFavorite.checked
@@ -40,21 +42,22 @@ FocusScope {
     Column {
         id: content
 
-        property int normalTextSize: vpx(20)
+        property int normalTextSize: root.isLowRes ? 8 : vpx(20)
         property int selectedIndex: 0
-        padding: vpx(20)
-        spacing: vpx(8)
+        padding: root.isLowRes ? 8 : vpx(20)
+        spacing: root.isLowRes ? 4 : vpx(8)
 
-        width: vpx(300)
+        width: root.isLowRes ? 150 : vpx(300)
 
         Text {
             id: header
             text: "Filters"
             color: root.textColor
-            font.bold: true
-            font.pixelSize: vpx(26)
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+            font.bold: !root.isLowRes
+            font.pixelSize: root.isLowRes ? 16 : vpx(26)
             font.family: globalFonts.sans
-            height: font.pixelSize * 1.5
+            height: font.pixelSize * (root.isLowRes ? 1.2 : 1.5)
         }
 
         TextLine {
@@ -90,3 +93,4 @@ FocusScope {
         }
     }
 }
+
