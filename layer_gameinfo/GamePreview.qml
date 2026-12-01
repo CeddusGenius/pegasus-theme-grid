@@ -22,6 +22,8 @@ import "qrc:/qmlutils" as PegasusUtils
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property var game
     property alias panelWidth: panelRect.width
     property bool renderLeftside: false
@@ -68,7 +70,7 @@ FocusScope {
         Rectangle {
             id: panelBorder
             color: "#222"
-            width: vpx(2)
+            width: root.isLowRes ? 1 : vpx(2)
             height: parent.height
             anchors.left: parent.right
         }
@@ -76,10 +78,10 @@ FocusScope {
         PanelLeft {
             id: leftColumn
             anchors {
-                left: parent.left; leftMargin: vpx(16)
-                right: parent.horizontalCenter; rightMargin: vpx(20)
-                top: parent.top; topMargin: vpx(40)
-                bottom: parent.bottom; bottomMargin: vpx(8)
+                left: parent.left; leftMargin: root.isLowRes ? 6 : vpx(16)
+                right: parent.horizontalCenter; rightMargin: root.isLowRes ? 6 : vpx(20)
+                top: parent.top; topMargin: root.isLowRes ? 12 : vpx(40)
+                bottom: parent.bottom; bottomMargin: root.isLowRes ? 4 : vpx(8)
             }
 
             game: root.game
@@ -90,10 +92,10 @@ FocusScope {
         PanelRight {
             id: rightside
             anchors {
-                left: parent.horizontalCenter; leftMargin: vpx(20)
-                right: parent.right; rightMargin: vpx(20)
-                top: parent.top; topMargin: vpx(40)
-                bottom: parent.bottom; bottomMargin: vpx(8)
+                left: parent.horizontalCenter; leftMargin: root.isLowRes ? 6 : vpx(20)
+                right: parent.right; rightMargin: root.isLowRes ? 6 : vpx(20)
+                top: parent.top; topMargin: root.isLowRes ? 12 : vpx(40)
+                bottom: parent.bottom; bottomMargin: root.isLowRes ? 4 : vpx(8)
             }
 
             game: root.game
