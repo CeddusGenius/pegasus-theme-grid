@@ -21,6 +21,8 @@ import QtQuick 2.3
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias filteredModel: grid.model
     property var originalModel
     property var baseCollection
@@ -89,6 +91,10 @@ FocusScope {
         // we have to do it manually. Loop bindings and such also have to be avoided.
 
         property real columnCount: {
+            if (root.isLowRes) {
+                if (cellHeightRatio > 1.2) return 3;
+                return 2;
+            }
             if (cellHeightRatio > 1.2) return 5;
             if (cellHeightRatio > 0.6) return 4;
             return 3;
@@ -112,7 +118,7 @@ FocusScope {
             color: "#0074da"
             width: grid.cellWidth
             height: grid.cellHeight
-            scale: 1.20
+            scale: root.isLowRes ? 1.08 : 1.20
             z: 2
         }
 
