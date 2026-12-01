@@ -19,6 +19,10 @@ import QtQuick 2.0
 import QtGraphicalEffects 1.0
 
 Item {
+    id: root
+
+    readonly property bool isLowRes: appWindow.height <= 300
+
     width: img.width
     height: img.height
     rotation: 10
@@ -26,11 +30,14 @@ Item {
     Image {
         id: img
         source: "../assets/icons/heart_filled.svg"
-        sourceSize { width: 32; height: 32 }
+        sourceSize {
+            width: root.isLowRes ? 16 : 32
+            height: root.isLowRes ? 16 : 32
+        }
         asynchronous: true
         fillMode: Image.PreserveAspectFit
 
-        width: vpx(26)
+        width: root.isLowRes ? 10 : vpx(26)
         height: width
     }
 
@@ -40,3 +47,4 @@ Item {
         color: "#d22"
     }
 }
+
