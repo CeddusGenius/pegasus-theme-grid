@@ -1,3 +1,18 @@
+**⚠ Fork non officiel — Projet ArcadeBox (Édition CRT 15 kHz)**
+
+Ce dépôt est une adaptation du thème par défaut de Pegasus par **CeddusGenius** pour le projet **[ArcadeBox](https://github.io)**.
+
+**Modifications apportées :**
+
+- **Support CRT 15 kHz (240p / 288p)** : Réorganisation automatique des grilles, marges et panneaux sous 300 px de hauteur.
+- **Lisibilité sur tube cathodique** : Polices ajustées à la grille de pixels avec rendu natif sans flou ni glyphes manquants.
+- **Compatibilité HD préservée** : L'apparence d'origine reste inchangée sur les écrans modernes.
+
+Pour le thème officiel, merci de consulter le dépôt d'origine de Mátyás Mustoha.
+
+---
+
+
 ![screenshot](.meta/screenshot.jpg)
 
 # Grid theme for Pegasus
