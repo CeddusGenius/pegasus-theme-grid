@@ -21,13 +21,15 @@ import QtQuick 2.0
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property int fontSize
     property alias text: textInput.text
     property alias textColor: textInput.color
     property alias placeholder: placeholder.text
     property alias placeholderColor: placeholder.color
 
-    height: fontSize * 1.7
+    height: root.isLowRes ? 14 : fontSize * 1.7
     clip: true
 
     Rectangle {
@@ -35,7 +37,7 @@ FocusScope {
 
         color: "#50000000"
         border.color: "#60000000"
-        border.width: vpx(1)
+        border.width: root.isLowRes ? 1 : vpx(1)
     }
 
     TextInput {
@@ -44,10 +46,11 @@ FocusScope {
         focus: true
 
         anchors.fill: parent
-        anchors.leftMargin: vpx(8)
-        anchors.rightMargin: vpx(8)
+        anchors.leftMargin: root.isLowRes ? 4 : vpx(8)
+        anchors.rightMargin: root.isLowRes ? 4 : vpx(8)
 
         verticalAlignment: Text.AlignVCenter
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
         color: "#eee"
         font {
@@ -59,16 +62,17 @@ FocusScope {
     Text {
         id: placeholder
         anchors.fill: parent
-        anchors.leftMargin: vpx(8)
-        anchors.rightMargin: vpx(8)
+        anchors.leftMargin: root.isLowRes ? 4 : vpx(8)
+        anchors.rightMargin: root.isLowRes ? 4 : vpx(8)
 
         verticalAlignment: Text.AlignVCenter
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
         color: "#bbb"
         font {
             pixelSize: root.fontSize
             family: globalFonts.sans
-            italic: true
+            italic: !root.isLowRes
         }
 
         visible: !textInput.text
