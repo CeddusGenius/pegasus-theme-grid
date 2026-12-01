@@ -21,6 +21,10 @@ import "qrc:/qmlutils" as PegasusUtils
 
 
 Item {
+    id: root
+
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property var game
 
     signal launchRequested
@@ -45,9 +49,10 @@ Item {
             text: (game && game.description) || ""
             width: parent.width
             wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignJustify
+            horizontalAlignment: root.isLowRes ? Text.AlignLeft : Text.AlignJustify
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
             font {
-                pixelSize: vpx(16)
+                pixelSize: root.isLowRes ? 8 : vpx(16)
                 family: globalFonts.sans
             }
         }
@@ -58,13 +63,13 @@ Item {
         width: parent.width
         anchors.bottom: actionButtons.top
 
-        topPadding: labelFontSize * 1.5
+        topPadding: root.isLowRes ? 6 : labelFontSize * 1.5
         bottomPadding: topPadding
-        spacing: vpx(4)
+        spacing: root.isLowRes ? 2 : vpx(4)
 
         readonly property color labelColor: "#4ae";
-        readonly property int labelSpacing: labelFontSize / 2
-        readonly property int labelFontSize: vpx(17)
+        readonly property int labelSpacing: root.isLowRes ? 4 : labelFontSize / 2
+        readonly property int labelFontSize: root.isLowRes ? 8 : vpx(17)
 
         Row {
             width: parent.width
@@ -74,6 +79,7 @@ Item {
                 text: "last played:"
                 width: parent.width * 0.5
                 color: playtimes.labelColor
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 font {
                     pixelSize: playtimes.labelFontSize
                     family: globalFonts.sans
@@ -102,6 +108,7 @@ Item {
                     return diffDays + " days ago"
                 }
                 color: "#eee"
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 font {
                     pixelSize: playtimes.labelFontSize
                     family: globalFonts.sans
@@ -117,6 +124,7 @@ Item {
                 text: "play time:"
                 width: parent.width * 0.5
                 color: playtimes.labelColor;
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 font {
                     pixelSize: playtimes.labelFontSize
                     family: globalFonts.sans
@@ -137,6 +145,7 @@ Item {
                     return parseFloat((minutes / 60).toFixed(1)) + " hours"
                 }
                 color: "#eee"
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 font {
                     pixelSize: playtimes.labelFontSize
                     family: globalFonts.sans
@@ -149,11 +158,11 @@ Item {
         id: actionButtons
         width: parent.width
         anchors.bottom: parent.bottom
-        spacing: vpx(4)
+        spacing: root.isLowRes ? 2 : vpx(4)
 
         GamePanelButton {
             id: toggleFavBtn
-            text: "Toggle favorite on/off" // FIXME: translate
+            text: root.isLowRes ? "Favorite" : "Toggle favorite on/off" // FIXME: translate
 
             property bool isFavorite: (game && game.favorite) || false
             function toggleFav() {
@@ -177,14 +186,17 @@ Item {
             Image {
                 id: favHeart
                 source: (parent.isFavorite && "../assets/icons/heart_filled.svg") || "../assets/icons/heart_empty.svg"
-                sourceSize { width: 32; height: 32 }
+                sourceSize {
+                    width: root.isLowRes ? 16 : 32
+                    height: root.isLowRes ? 16 : 32
+                }
                 asynchronous: true
                 fillMode: Image.PreserveAspectFit
 
-                width: vpx(22)
+                width: root.isLowRes ? 10 : vpx(22)
                 height: width
                 anchors.left: parent.left
-                anchors.leftMargin: (parent.height - height)
+                anchors.leftMargin: root.isLowRes ? 4 : (parent.height - height)
                 anchors.verticalCenter: parent.verticalCenter
 
                 visible: false
@@ -199,7 +211,7 @@ Item {
         GamePanelButton {
             id: launchBtn
             text: "Launch"
-            lineHeight: 2.5
+            lineHeight: root.isLowRes ? 1.8 : 2.5
 
             focus: true
             Keys.onPressed: {
