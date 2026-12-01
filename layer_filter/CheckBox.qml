@@ -20,30 +20,33 @@ import QtQuick 2.0
 Row {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias fontSize: label.font.pixelSize
     property alias text: label.text
     property alias textColor: label.color
 
     property bool checked: false
 
-    spacing: vpx(8)
+    spacing: root.isLowRes ? 4 : vpx(8)
 
     Rectangle {
-        width: parent.fontSize * 1.4
+        width: root.isLowRes ? 10 : parent.fontSize * 1.4
         height: width
 
         color: "#50000000"
         border.color: "#60000000"
-        border.width: vpx(1)
+        border.width: root.isLowRes ? 1 : vpx(1)
 
         anchors.verticalCenter: parent.verticalCenter
 
         Text {
             text: root.checked ? "\xd7" : ""
             color: textColor
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
             font {
-                bold: true
-                pixelSize: parent.height
+                bold: !root.isLowRes
+                pixelSize: root.isLowRes ? 8 : parent.height
                 family: globalFonts.sans
             }
 
@@ -63,10 +66,11 @@ Row {
 
         height: parent.height
         verticalAlignment: Text.AlignVCenter
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
-        color: "#eee"
+        color: root.isLowRes && root.activeFocus ? "#4ae" : "#eee"
         font {
-            bold: root.activeFocus
+            bold: !root.isLowRes && root.activeFocus
             family: globalFonts.sans
         }
     }
