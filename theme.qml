@@ -24,6 +24,9 @@ import "layer_platform"
 
 
 FocusScope {
+    id: root
+    readonly property bool isLowRes: height <= 300
+
     Keys.onPressed: {
         if (event.isAutoRepeat)
             return;
@@ -75,9 +78,9 @@ FocusScope {
 
         focus: true
 
-        gridWidth: (parent.width * 0.6) - vpx(32)
-        gridMarginTop: vpx(32)
-        gridMarginRight: vpx(6)
+        gridWidth: root.isLowRes ? Math.round(parent.width * 0.62) : (parent.width * 0.6) - vpx(32)
+        gridMarginTop: root.isLowRes ? 8 : vpx(32)
+        gridMarginRight: root.isLowRes ? 4 : vpx(6)
 
         anchors.top: topbar.bottom
         anchors.bottom: parent.bottom
@@ -94,7 +97,7 @@ FocusScope {
     GamePreview {
         id: gamepreview
 
-        panelWidth: parent.width * 0.7 + vpx(72)
+        panelWidth: root.isLowRes ? Math.round(parent.width * 0.85) : parent.width * 0.7 + vpx(72)
         anchors {
             top: topbar.bottom; bottom: parent.bottom
             left: parent.left; right: parent.right
