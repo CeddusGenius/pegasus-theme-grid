@@ -21,6 +21,8 @@ import QtQuick 2.0
 Rectangle {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     signal clicked()
 
     property alias text: label.text
@@ -29,9 +31,9 @@ Rectangle {
     color: focus ? "#4ae" : (mouseArea.containsMouse ? "#999" : "#aaa")
     width: parent.width
     height: label.height * lineHeight
-    radius: vpx(3)
+    radius: root.isLowRes ? 2 : vpx(3)
     //border.color: "#0870aa"
-    border.width: vpx(1)
+    border.width: root.isLowRes ? 1 : vpx(1)
 
     MouseArea {
         id: mouseArea
@@ -43,10 +45,11 @@ Rectangle {
     Text {
         id: label
         color: root.focus ? "#eee" : "#666"
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
         font {
-            pixelSize: vpx(18)
+            pixelSize: root.isLowRes ? 8 : vpx(18)
             family: globalFonts.sans
-            bold: true
+            bold: !root.isLowRes
         }
         anchors.centerIn: parent
     }
