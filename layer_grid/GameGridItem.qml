@@ -21,6 +21,8 @@ import QtQuick 2.2
 Item {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property bool selected: false
     property var game
     property var collection
@@ -32,7 +34,7 @@ Item {
     signal doubleClicked()
     signal imageLoaded(int imgWidth, int imgHeight)
 
-    scale: selected ? 1.20 : 1.0
+    scale: selected ? (isLowRes ? 1.08 : 1.20) : 1.0
     z: selected ? 3 : 1
 
 
@@ -40,7 +42,7 @@ Item {
 
     Image {
         id: boxFront
-        anchors { fill: parent; margins: vpx(5) }
+        anchors { fill: parent; margins: root.isLowRes ? 2 : vpx(5) }
 
         asynchronous: true
         visible: source != ""
@@ -58,7 +60,10 @@ Item {
             || collection.assets.tile
             || collection.assets.cartridge
             || ""
-        sourceSize { width: 256; height: 256 }
+        sourceSize {
+            width: root.isLowRes ? 128 : 256
+            height: root.isLowRes ? 128 : 256
+        }
         fillMode: Image.PreserveAspectFit
 
         onStatusChanged: if (status === Image.Ready) {
@@ -91,17 +96,20 @@ Item {
     }
 
     Text {
-        width: parent.width - vpx(64)
+        width: parent.width - (root.isLowRes ? 8 : vpx(64))
         anchors.centerIn: parent
 
         visible: !boxFront.visible
 
         text: game.title
         wrapMode: Text.Wrap
+        elide: Text.ElideRight
+        maximumLineCount: root.isLowRes ? 3 : 10
         horizontalAlignment: Text.AlignHCenter
         color: game.missing ? "#808080" : "#eee"
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
         font {
-            pixelSize: vpx(16)
+            pixelSize: root.isLowRes ? 8 : vpx(16)
             family: globalFonts.sans
         }
     }
@@ -110,7 +118,7 @@ Item {
         visible: game.favorite
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.margins: vpx(-5)
+        anchors.margins: root.isLowRes ? -2 : vpx(-5)
     }
 
     MouseArea {
