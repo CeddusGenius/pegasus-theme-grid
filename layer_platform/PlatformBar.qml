@@ -19,12 +19,16 @@ import QtQuick 2.0
 import "qrc:/qmlutils" as PegasusUtils
 
 Rectangle {
+    id: root
+
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias model: platformPath.model
     property alias currentIndex: platformPath.currentIndex
     readonly property var currentCollection: model.get(currentIndex)
 
     color: "#333"
-    height: vpx(54)
+    height: isLowRes ? 22 : vpx(54)
 
     function next() {
         platformPath.incrementCurrentIndex();
@@ -38,19 +42,19 @@ Rectangle {
         delegate: platformCardDelegate
 
         path: Path {
-            startX: vpx(-400)
-            startY: vpx(36)
+            startX: root.isLowRes ? -120 : vpx(-400)
+            startY: root.isLowRes ? 15 : vpx(36)
             PathAttribute { name: "itemZ"; value: 201 }
 
-            PathLine { x: parent.width * 0.2; y: vpx(36) }
+            PathLine { x: parent.width * 0.2; y: root.isLowRes ? 15 : vpx(36) }
             PathPercent { value: 0.04 }
             PathAttribute { name: "itemZ"; value: 200 }
 
-            PathLine { x: parent.width * 0.23; y: vpx(18) }
+            PathLine { x: parent.width * 0.23; y: root.isLowRes ? 8 : vpx(18) }
             PathPercent { value: 0.08 }
             PathAttribute { name: "itemZ"; value: 199 }
 
-            PathLine { x: parent.width * 0.7; y: vpx(18) }
+            PathLine { x: parent.width * 0.7; y: root.isLowRes ? 8 : vpx(18) }
             PathPercent { value: 1 }
             PathAttribute { name: "itemZ"; value: 0 }
         }
@@ -70,7 +74,7 @@ Rectangle {
             isOnTop: PathView.isCurrentItem
             z: PathView.itemZ
             width: parent.parent.width * 0.5
-            height: vpx(72)
+            height: root.isLowRes ? 30 : vpx(72)
         }
     }
 
