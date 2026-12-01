@@ -20,6 +20,10 @@ import QtMultimedia 5.9
 
 
 Item {
+    id: root
+
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property var game
 
     onGameChanged: {
@@ -52,7 +56,10 @@ Item {
 
         asynchronous: true
         source: (game && game.assets.logo) || ""
-        sourceSize { width: 512; height: 192 }
+        sourceSize {
+            width: root.isLowRes ? 256 : 512
+            height: root.isLowRes ? 96 : 192
+        }
         fillMode: Image.PreserveAspectFit
 
         // title
@@ -60,14 +67,17 @@ Item {
             color: "#eee"
             text: (game && game.title) || ""
 
-            width: parent.width * 0.8
+            width: parent.width * 0.9
             anchors.centerIn: parent
             wrapMode: Text.WordWrap
+            maximumLineCount: root.isLowRes ? 2 : 4
+            elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
             font {
-                bold: true
-                pixelSize: vpx(30)
+                bold: !root.isLowRes
+                pixelSize: root.isLowRes ? 16 : vpx(30)
                 capitalization: Font.SmallCaps
                 family: globalFonts.sans
             }
@@ -82,10 +92,11 @@ Item {
         width: parent.width
         wrapMode: Text.WordWrap
         horizontalAlignment: Text.AlignHCenter
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
         anchors.top: logo.bottom
-        topPadding: vpx(16)
-        bottomPadding: vpx(16)
+        topPadding: root.isLowRes ? 4 : vpx(16)
+        bottomPadding: root.isLowRes ? 4 : vpx(16)
 
         text: {
             if (!game)
@@ -108,17 +119,22 @@ Item {
                 }
             }
             if (game.players > 1) {
-                let str = '\u263b\u2060'.repeat(Math.min(game.players, 4));
-                if (game.players > 4)
-                    str += '+';
-                parts.push(str);
+                if (root.isLowRes) {
+                    parts.push(game.players + "P");
+                }
+                else {
+                    let str = '\u263b\u2060'.repeat(Math.min(game.players, 4));
+                    if (game.players > 4)
+                        str += '+';
+                    parts.push(str);
+                }
             }
 
-            return parts.join(' \u2014 ');
+            return parts.join(root.isLowRes ? ' - ' : ' \u2014 ');
         }
         color: "#eee"
         font {
-            pixelSize: vpx(18)
+            pixelSize: root.isLowRes ? 8 : vpx(18)
             family: globalFonts.sans
         }
 
@@ -129,18 +145,19 @@ Item {
         id: summary
         width: parent.width
         wrapMode: Text.WordWrap
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
         anchors.top: releaseDetails.bottom
-        topPadding: vpx(20)
-        bottomPadding: vpx(40)
+        topPadding: root.isLowRes ? 4 : vpx(20)
+        bottomPadding: root.isLowRes ? 6 : vpx(40)
 
         text: game ? (game.summary || game.description) : ""
         color: "#eee"
         font {
-            pixelSize: vpx(16)
+            pixelSize: root.isLowRes ? 8 : vpx(16)
             family: globalFonts.sans
         }
-        maximumLineCount: 4
+        maximumLineCount: root.isLowRes ? 3 : 4
         elide: Text.ElideRight
 
         visible: text
@@ -155,7 +172,7 @@ Item {
         anchors.bottom: parent.bottom
 
         width: parent.width
-        radius: vpx(4)
+        radius: root.isLowRes ? 2 : vpx(4)
 
         visible: (game && (game.assets.videos.length || game.assets.screenshots.length)) || false
 
@@ -166,7 +183,10 @@ Item {
             fillMode: Image.PreserveAspectFit
 
             source: (game && game.assets.screenshots.length && game.assets.screenshots[0]) || ""
-            sourceSize { width: 512; height: 512 }
+            sourceSize {
+                width: root.isLowRes ? 256 : 512
+                height: root.isLowRes ? 256 : 512
+            }
             asynchronous: true
         }
 
